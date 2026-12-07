@@ -1,8 +1,11 @@
-# Experimental unlock and optional root on firmware 16202347 — UNTESTED
+# Experimental unlock and optional root on firmware 16202347
 
-**Fresh unlocking and first-time root on build 16202347 have NOT been tested on hardware.** The
-successful firmware upgrade was verified on **one already-unlocked device**;
-that does not test a locked-to-unlocked transition on the new firmware.
+**The generalized 16202347 workflow still needs its own complete hardware run.**
+The upstream project verified an upgrade on one already-unlocked device. This
+fork also records one supervised fresh-unlock and root success on slot A,
+using session-specific wireless changes and manual recovery. Read the
+[owner-run summary](../evidence/16202347-owner-run-summary.json) and
+[wireless instructions](WIRELESS_DEBUGGING.md) for the exact limits.
 
 **This attempt can erase all apps, accounts and settings, cause boot loops, or
 PERMANENTLY BRICK your device. Recovery is not guaranteed. You are solely
@@ -46,7 +49,7 @@ recovery remain limited.
 - Android 14, September 1, 2026 patch; bootloader `01.01.260304.175641`;
   first API 31; `armeabi-v7a` userspace.
 - Locked/green, Android fully started, stock firmware. The guide binds the
-  device's **existing** slot A or B. **Neither fresh-unlock slot is hardware tested.**
+  device's **existing** slot A or B. **The owner run covered slot A. Fresh slot-B unlock remains unverified.**
   Do not change slots to qualify or relock an already-rooted device for this test.
 - Linux x86_64, Python 3.10+, network ADB, normal power and a USB thumb drive with
   a FAT32 first partition. Enable and authorize debugging. Have at least 1 GiB
@@ -76,7 +79,7 @@ choice. The root question appears **only after this run's successful unlock is
 verified on the same device**.
 
 Expect to lose the setup: the original firmware needed a factory reset after
-unlock. On 16202347 the recovery behavior is **unverified**. If the expected
+unlock. The supervised 16202347 slot-A owner run also needed a reset. Recovery on other units and after a failed flash remains **unverified**. If the expected
 recovery screen does not appear, stop and preserve receipts; do not claim success
 or rerun the writer. Follow [recovery conditions](RECOVERY.md), which describe
 the original measurement and do not guarantee new-firmware rescue.

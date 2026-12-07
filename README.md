@@ -2,11 +2,14 @@
 
 # Earlier onn. 4K Pro (jarvis / SNA) — unlock and permanent root
 
-Fork additions include [paired Wireless debugging instructions](docs/WIRELESS_DEBUGGING.md)
-and [a sanitized supervised 16202347 owner-run summary](evidence/16202347-owner-run-summary.json).
-The generalized transport has offline regression coverage.
+This fork adds paired Wireless debugging for the experimental **16202347**
+workflow, including hardware serial checks and connection-port changes.
+[Wireless setup and recovery](docs/WIRELESS_DEBUGGING.md) ·
+[Sanitized owner-run results](evidence/16202347-owner-run-summary.json) ·
+[Offline DSU findings](docs/DSU_COMPATIBILITY.md).
 
-[**Project website — compatibility, measured results, and setup overview**](https://openensemble.github.io/onn-4k-pro-unlock-root/)
+The published website is linked in this repository's About panel.
+[Website source and publishing instructions](docs/PAGES.md).
 
 <p align="center">
   <img src="assets/images/onn-4k-pro-2024.png" width="460" alt="Earlier Onn 4K Pro with fabric-covered top, four front lights, remote, and blue retail box">
@@ -18,7 +21,7 @@ The generalized transport has offline regression coverage.
 
 > **WARNING: This process can erase all user data, cause boot loops, or permanently brick your device. Recovery is not guaranteed. Back up your data first and proceed only if you accept losing the device.**
 >
-> **Evidence comes from ONE 2024 onn. 4K Pro. The original 15051976 unlock/root and a later upgrade to 16202347 were verified on that same device. Fresh unlocking and first-time root on 16202347 have NOT been hardware tested and can permanently brick a device. Do not bypass the checks.**
+> **Upstream measured the original 15051976 unlock/root and a later upgrade on one device. An additional supervised owner run completed fresh 16202347 unlock and permanent root on slot A, using session-specific wireless changes and manual recovery. The generalized transport has offline tests and still needs its own complete hardware run. Permanent bricking and data loss remain possible. Keep every guard enabled.**
 
 | Item | Original unlock/root configuration |
 | --- | --- |
@@ -49,13 +52,47 @@ URO4 contains the letter **O**. Exact fingerprint:
 | --- | --- | --- |
 | Original unlock and root | **15051976**, stock, locked, slot B | Unlock/reset/root verified on **one device**. Packaged guide checked offline. |
 | [Update while keeping root and setup](docs/FIRMWARE_UPDATE.md) | Already unlocked and Magisk 30.7 rooted **15051976 / B → 16202347 / A** | Underlying upgrade **tested and verified on one device** on November 6, 2026. Apps/settings and root retained; no reset. Packaged updater checked offline, not yet hardware-tested end to end. |
-| [Experimental unlock and optional root](docs/EXPERIMENTAL_UNLOCK.md) | Already on **16202347**, locked, existing slot A or B | **NOT HARDWARE TESTED. Can erase data or permanently brick the device. Recovery is not guaranteed. The owner is solely responsible for choosing to take the risk and all resulting loss or damage.** |
+| [Experimental unlock and optional root](docs/EXPERIMENTAL_UNLOCK.md) | Already on **16202347**, locked, existing slot A or B | Supervised success on one additional slot-A unit with session-specific changes and manual recovery. The generalized wrapper has offline tests. Slot-B fresh unlock/root and broader recovery remain unverified. Can erase data or permanently brick the device. |
 
 **16202347 is the newest reviewed firmware in this package**, Android 14 / September 1, 2026 patch. The updater pins its exact official OTA and checksums; it does not fetch and flash an unknown future “latest” release. A successful upgrade of an already-unlocked box does **not** prove a fresh unlock or first-time root on that firmware.
 
 Run `python3 onn.py` to choose a workflow. The update guide reports download and backup progress, on-device patching, installation/verification percentages, reboot/reconnection waits, and snapshot merge. Private backups and detailed logs stay in ignored `work/`.
 
-The experimental choice has separate helper APKs and explicit risk/responsibility confirmations. **Only after successful unlock verification**, it asks whether to attempt optional **experimental root**. Choosing no ends with unlock only. Choosing yes requires a separate acknowledgment, creates the new firmware's boot image on that device, tests root from USB, then asks before flashing the existing active boot slot. **Fresh unlock and first-time root on 16202347 are both untested and can permanently brick the device. The owner is solely responsible for the risk and resulting loss or damage; the project authors take no responsibility for it.** Read the [experimental guide](docs/EXPERIMENTAL_UNLOCK.md) first.
+The experimental choice has separate helper APKs and explicit risk/responsibility confirmations. **Only after successful unlock verification**, it asks whether to attempt optional **experimental root**. Choosing no ends with unlock only. Choosing yes requires a separate acknowledgment, creates the new firmware's boot image on that device, tests root from USB, then asks before flashing the existing active boot slot. **The generalized 16202347 workflow still needs its own complete hardware run and can permanently brick the device. The owner accepts the risk and resulting loss or damage.** Read the [experimental guide](docs/EXPERIMENTAL_UNLOCK.md) first.
+
+## What changed in this fork
+
+- Add opt-in `--wireless-serial` binding for the manual 16202347 setup. The
+  serial is stored locally in ignored `work/` and checked before device commands.
+- Refresh the saved connection address on each command, including running
+  reconnect loops after `set-target`. Pairing remains separate from connecting.
+- Document the USB host conflict, post-reset pairing, port changes and guarded
+  recovery after interrupted probes. Native payloads and writer guards retain
+  their existing checks.
+- Add an offline stock-image checker and DSU compatibility report. The completed
+  owner run used the USB temporary-root method. DSU boot remains untested.
+
+## Start the 16202347 wireless workflow
+
+1. Download this fork using **Code → Download ZIP**, or clone its repository URL.
+   Open a Linux x86_64 terminal in the extracted repository.
+2. Read [the experimental guide](docs/EXPERIMENTAL_UNLOCK.md), including data-loss
+   and permanent-brick risks, and preserve any existing `work/` receipts.
+3. If the FAT32 drive disappears with USB debugging enabled, turn USB debugging
+   off and use **Developer options → Wireless debugging**. Pair using the pairing
+   screen, then connect using the main screen's connection address.
+4. Confirm the exact firmware, bootloader, existing slot, hardware serial and
+   USB UUID. Follow [manual wireless setup](docs/WIRELESS_DEBUGGING.md#local-setup)
+   with `--wireless-serial`. This opt-in is available through manual setup.
+5. Follow the experimental guide's separate approvals for the lock-state probe,
+   unlock, reset, optional root test, boot write and verification reboot. Read
+   each receipt before advancing. An uncertain result requires recovery review.
+
+After a reboot changes the port, connect to the new endpoint and run
+`python3 onn.py set-target --target CONNECTION_IP:PORT` in the same checkout.
+A factory reset can require pairing again. The permanent-root check requires
+USB removal and a new normal boot. The [wireless guide](docs/WIRELESS_DEBUGGING.md)
+explains the commands and recovery limits in detail.
 
 ## Before starting the original 15051976 workflow
 

@@ -1,5 +1,10 @@
 # Measured results and limits
 
+This fork also records [a sanitized supervised 16202347 slot-A owner run](../evidence/16202347-owner-run-summary.json).
+It completed fresh unlock and permanent Magisk 30.7 root with session-specific
+wireless changes and manual recovery. The generalized wireless transport has
+offline tests. The historical measurements below describe the upstream run.
+
 One **earlier-generation onn. Streaming Device 4K Pro (jarvis / SNA)** was tested on October 21, 2026: **URO4.260304.011.B1 / 15051976**, Android TV 14, patch **March 1, 2026**, bootloader **01.01.260304.175641**, slot **_b**.
 
 **The new 2026 onn. 4K Pro hardware model was not tested and is unsupported by this guide.** The software patch date and test date do not identify the hardware generation.
