@@ -1,6 +1,4 @@
-**2026 onn 4K Pro:** [Use the separate unlock and root guide](https://github.com/openensemble/onn-4k-pro-2026-unlock-root).
-
-# Earlier onn. 4K Pro (jarvis / SNA) — unlock and permanent root
+# 2024 onn. 4K Pro — 16202347 wireless unlock & root
 
 This fork adds paired Wireless debugging for the experimental **16202347**
 workflow, including hardware serial checks and connection-port changes.
@@ -10,6 +8,61 @@ workflow, including hardware serial checks and connection-port changes.
 
 The published website is linked in this repository's About panel.
 [Website source and publishing instructions](docs/PAGES.md).
+
+## Start here for firmware 16202347
+
+Use paired **Wireless debugging** with USB debugging off when USB host storage
+requires it. The root test still uses a **FAT32 thumb drive**. The supervised
+slot-A run completed unlock, reset, USB root testing and permanent Magisk 30.7
+root. The generalized wireless code has offline coverage and still needs its
+own complete hardware run. Data loss and permanent bricking remain possible.
+
+| Target | Required value |
+| --- | --- |
+| Hardware | 2024 onn. 4K Pro, jarvis / SNA |
+| Firmware | URO4.260304.092 / **16202347**, Android 14 |
+| Bootloader | 01.01.260304.175641 |
+| Starting slot | Actual existing slot, recorded locally. Owner result covered **A**. |
+| Connection | Paired Wireless debugging, with the device serial bound locally |
+| Root method | Target-device patch, USB temporary-root test, guarded active-slot write |
+
+**Read [wireless setup and recovery](docs/WIRELESS_DEBUGGING.md) and
+[the full experimental procedure](docs/EXPERIMENTAL_UNLOCK.md) before device
+operations.** Each risky stage retains its separate approval and checks.
+
+## What changed in this fork
+
+- Add opt-in `--wireless-serial` binding for the manual 16202347 setup. The
+  serial is stored locally in ignored `work/` and checked before device commands.
+- Refresh the saved connection address on each command, including running
+  reconnect loops after `set-target`. Pairing remains separate from connecting.
+- Document the USB host conflict, post-reset pairing, port changes and guarded
+  recovery after interrupted probes. Native payloads and writer guards retain
+  their existing checks.
+- Add an offline stock-image checker and DSU compatibility report. The completed
+  owner run used the USB temporary-root method. DSU boot remains untested.
+
+## Start the 16202347 wireless workflow
+
+1. Download this fork using **Code → Download ZIP**, or clone its repository URL.
+   Open a Linux x86_64 terminal in the extracted repository.
+2. Read [the experimental guide](docs/EXPERIMENTAL_UNLOCK.md), including data-loss
+   and permanent-brick risks, and preserve any existing `work/` receipts.
+3. If the FAT32 drive disappears with USB debugging enabled, turn USB debugging
+   off and use **Developer options → Wireless debugging**. Pair using the pairing
+   screen, then connect using the main screen's connection address.
+4. Confirm the exact firmware, bootloader, existing slot, hardware serial and
+   USB UUID. Follow [manual wireless setup](docs/WIRELESS_DEBUGGING.md#local-setup)
+   with `--wireless-serial`. This opt-in is available through manual setup.
+5. Follow the experimental guide's separate approvals for the lock-state probe,
+   unlock, reset, optional root test, boot write and verification reboot. Read
+   each receipt before advancing. An uncertain result requires recovery review.
+
+After a reboot changes the port, connect to the new endpoint and run
+`python3 onn.py set-target --target CONNECTION_IP:PORT` in the same checkout.
+A factory reset can require pairing again. The permanent-root check requires
+USB removal and a new normal boot. The [wireless guide](docs/WIRELESS_DEBUGGING.md)
+explains the commands and recovery limits in detail.
 
 <p align="center">
   <img src="assets/images/onn-4k-pro-2024.png" width="460" alt="Earlier Onn 4K Pro with fabric-covered top, four front lights, remote, and blue retail box">
@@ -22,6 +75,13 @@ The published website is linked in this repository's About panel.
 > **WARNING: This process can erase all user data, cause boot loops, or permanently brick your device. Recovery is not guaranteed. Back up your data first and proceed only if you accept losing the device.**
 >
 > **Upstream measured the original 15051976 unlock/root and a later upgrade on one device. An additional supervised owner run completed fresh 16202347 unlock and permanent root on slot A, using session-specific wireless changes and manual recovery. The generalized transport has offline tests and still needs its own complete hardware run. Permanent bricking and data loss remain possible. Keep every guard enabled.**
+
+**2026 onn 4K Pro:** [Use the separate unlock and root guide](https://github.com/openensemble/onn-4k-pro-2026-unlock-root).
+
+## Historical upstream 15051976 profile
+
+The profile below applies to the original workflow. The 16202347 wireless
+workflow is described at the top of this page.
 
 | Item | Original unlock/root configuration |
 | --- | --- |
@@ -59,40 +119,6 @@ URO4 contains the letter **O**. Exact fingerprint:
 Run `python3 onn.py` to choose a workflow. The update guide reports download and backup progress, on-device patching, installation/verification percentages, reboot/reconnection waits, and snapshot merge. Private backups and detailed logs stay in ignored `work/`.
 
 The experimental choice has separate helper APKs and explicit risk/responsibility confirmations. **Only after successful unlock verification**, it asks whether to attempt optional **experimental root**. Choosing no ends with unlock only. Choosing yes requires a separate acknowledgment, creates the new firmware's boot image on that device, tests root from USB, then asks before flashing the existing active boot slot. **The generalized 16202347 workflow still needs its own complete hardware run and can permanently brick the device. The owner accepts the risk and resulting loss or damage.** Read the [experimental guide](docs/EXPERIMENTAL_UNLOCK.md) first.
-
-## What changed in this fork
-
-- Add opt-in `--wireless-serial` binding for the manual 16202347 setup. The
-  serial is stored locally in ignored `work/` and checked before device commands.
-- Refresh the saved connection address on each command, including running
-  reconnect loops after `set-target`. Pairing remains separate from connecting.
-- Document the USB host conflict, post-reset pairing, port changes and guarded
-  recovery after interrupted probes. Native payloads and writer guards retain
-  their existing checks.
-- Add an offline stock-image checker and DSU compatibility report. The completed
-  owner run used the USB temporary-root method. DSU boot remains untested.
-
-## Start the 16202347 wireless workflow
-
-1. Download this fork using **Code → Download ZIP**, or clone its repository URL.
-   Open a Linux x86_64 terminal in the extracted repository.
-2. Read [the experimental guide](docs/EXPERIMENTAL_UNLOCK.md), including data-loss
-   and permanent-brick risks, and preserve any existing `work/` receipts.
-3. If the FAT32 drive disappears with USB debugging enabled, turn USB debugging
-   off and use **Developer options → Wireless debugging**. Pair using the pairing
-   screen, then connect using the main screen's connection address.
-4. Confirm the exact firmware, bootloader, existing slot, hardware serial and
-   USB UUID. Follow [manual wireless setup](docs/WIRELESS_DEBUGGING.md#local-setup)
-   with `--wireless-serial`. This opt-in is available through manual setup.
-5. Follow the experimental guide's separate approvals for the lock-state probe,
-   unlock, reset, optional root test, boot write and verification reboot. Read
-   each receipt before advancing. An uncertain result requires recovery review.
-
-After a reboot changes the port, connect to the new endpoint and run
-`python3 onn.py set-target --target CONNECTION_IP:PORT` in the same checkout.
-A factory reset can require pairing again. The permanent-root check requires
-USB removal and a new normal boot. The [wireless guide](docs/WIRELESS_DEBUGGING.md)
-explains the commands and recovery limits in detail.
 
 ## Before starting the original 15051976 workflow
 

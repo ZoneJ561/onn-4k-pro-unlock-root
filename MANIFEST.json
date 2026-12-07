@@ -3,7 +3,7 @@
   "files": {
     ".github/workflows/pages.yml": "bddf3e01afc41ecddbe18bd59044237ae2325aa830ac4e0ddf9af1a757723e3e",
     ".gitignore": "251e706875bc7f0874c771e1a2faa427ff616ff6128ef8a0b45dc460ce1cc44f",
-    "README.md": "81460cd63863d5d799842fe3a4694ca23e0ac4b37af6a98dc56d2343e8a1cf10",
+    "README.md": "d8441d876edfafabb28f5fd1af21db2f93c001965eca04de63eff1f8e083ee58",
     "THIRD_PARTY.md": "d29adf61b7686944b99d08b56476ad9b7d9f4083e14e7d3b66245a037fcc08cf",
     "assets/Magisk-v30.7.apk": "e0d32d2123532860f97123d927b1bb86c4e08e6fd8a48bfc6b5bee0afae9ebd5",
     "assets/images/onn-4k-pro-2024.png": "402f4e4369512decc2858cd4ae958a1149f5da059584a18cf0f29eab43cb33fc",
@@ -107,7 +107,7 @@
     "site/assets/favicon.svg": "50c74df4de37a385b623dd3429119324866a890f739896ae86b7c6143d05e255",
     "site/assets/onn-4k-pro-2024.png": "402f4e4369512decc2858cd4ae958a1149f5da059584a18cf0f29eab43cb33fc",
     "site/assets/social-card.png": "41a077208da9a9c1649966cde9897c51c0e17b208896eed01bd45957d2c5e2fe",
-    "site/index.html": "a4eb65bc8f3885ece4d0941687bf2735126f505bc25c7bcd3e9b78e78d81be30",
+    "site/index.html": "94dacd6bc34d03ad83d0faab29fb34a32b6d99436c0c673464e882d02876840d",
     "site/script.js": "087efa7c25bb0784b3bc5a497193653e5af1d448c097049fa74b77b374e2f156",
     "site/sitemap.xml": "580dcf815ceb997e0fecfea3f99b32defe0cd22f2075e9f3233775a916478010",
     "site/styles.css": "eb79ceb5cd6cae91ec959e19bfc340f4fb4f17146608af3e8b980f8d54ce4c19",

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#161b17">
-  <title>onn. 4K Pro (2024) Unlock &amp; Root Guide | Community Fork</title>
+  <title>16202347 Wireless Unlock &amp; Root | onn. 4K Pro 2024</title>
   <meta name="description" content="Unlock and permanent Magisk root research for the original 2024 onn. 4K Pro (jarvis / SNA). Exact firmware requirements, measured results, and a guided Linux setup.">
   <link rel="canonical" href="@@SITE_URL@@">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -59,14 +59,14 @@
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> ORIGINAL 2024 MODEL · JARVIS / SNA</p>
-        <h1 id="hero-title">Your onn.<br>Your <span class="highlight">control.</span></h1>
-        <p class="hero-product">onn. 4K Pro unlock &amp; root</p>
-        <p class="hero-description">A documented path to AVB unlock and permanent Magisk root for the earlier onn. 4K Pro. Built around exact firmware checks and results you can inspect.</p>
+        <h1 id="hero-title">Unlock &amp; root<br>with <span class="highlight">wireless ADB.</span></h1>
+        <p class="hero-product">2024 onn. 4K Pro · firmware 16202347</p>
+        <p class="hero-description">Pair Wireless debugging while USB debugging is off, keep the FAT32 drive mounted, and follow the guarded unlock and Magisk 30.7 workflow. The supervised slot-A result and recovery limits are documented below.</p>
         <div class="hero-actions">
-          <a class="button button-dark" href="@@REPOSITORY_URL@@#readme">Read the guide <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#compatibility">Check your model <span aria-hidden="true">↓</span></a>
+          <a class="button button-dark" href="#wireless">Start wireless setup <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#fork-changes">See what changed <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero-note">Experimental · Supervised results · Linux x86_64 host</p>
+        <p class="hero-note">Experimental · Data loss and permanent-brick risk · Linux x86_64</p>
       </div>
       <figure class="device-figure">
         <div class="figure-heading"><span>MEET THE SUPPORTED HARDWARE</span><span class="year-tag">2024</span></div>
@@ -85,6 +85,48 @@
         <a href="#faq">Know the difference <span aria-hidden="true">↘</span></a>
       </div>
     </div>
+
+    <section class="section container" id="wireless" aria-labelledby="wireless-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">16202347 MANUAL WORKFLOW</p><h2 id="wireless-title">Wireless debugging<br>with the USB drive mounted.</h2></div>
+        <p class="section-summary">For 2024 jarvis/SNA units whose USB storage disappears when USB debugging is enabled. Read the full experimental guide before running device commands.</p>
+      </div>
+      <div class="start-layout">
+        <ol class="steps">
+          <li><div><h3>Pair, then connect</h3><p>Turn USB debugging off if it blocks the FAT32 drive. Enable Wireless debugging. Pair using its pairing screen, then connect using the IP address and port on the main Wireless debugging screen.</p></div></li>
+          <li><div><h3>Bind the exact device</h3><p>Read the hardware serial with <code>adb -s CONNECTION_IP:PORT shell getprop ro.serialno</code>. Use the actual existing slot and mounted USB UUID in manual setup.</p></div></li>
+          <li><div><h3>Keep the same run after a reboot</h3><p>Ports can change. Connect to the new address and run <code>python3 onn.py set-target --target CONNECTION_IP:PORT</code>. The serial binding stays in place. A factory reset can require pairing again.</p></div></li>
+        </ol>
+        <div>
+          <div class="terminal">
+            <div class="terminal-heading">MANUAL SETUP TEMPLATE</div>
+            <pre tabindex="0"><code>python3 onn.py setup \
+  --target CONNECTION_IP:PORT \
+  --usb-uuid USB_UUID \
+  --experimental-16202347 \
+  --slot ACTUAL_SLOT \
+  --wireless-serial HARDWARE_SERIAL \
+  --accept-untested-brick-risk \
+  --accept-sole-responsibility</code></pre>
+          </div>
+          <p class="section-footnote">Replace every uppercase placeholder. Use <code>a</code> or <code>b</code> for the actual slot. Setup creates a local run. Later probes, unlock and flash steps require separate approval.</p>
+          <a class="button button-dark guide-button" href="@@REPOSITORY_URL@@/blob/main/docs/WIRELESS_DEBUGGING.md">Read wireless setup and recovery ↗</a>
+        </div>
+      </div>
+      <div class="workflow-table-wrap">
+        <table class="workflow-table">
+          <caption id="fork-changes">Changes in this fork</caption>
+          <thead><tr><th scope="col">Change</th><th scope="col">How to use it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Serial-bound wireless transport</th><td>Opt in through manual <code>setup --wireless-serial</code>. Device commands check the saved serial and refresh the connection endpoint.</td></tr>
+            <tr><th scope="row">Interrupted-session instructions</th><td>Preserve receipts and use the guarded startup restore for the affected kit. Collection and restoration are separate steps. Uncertain writer results require review.</td></tr>
+            <tr><th scope="row">Offline stock DSU analysis</th><td>Verify pinned stock images and inspect AVB and kernel prerequisites on the host. DSU boot remains untested.</td></tr>
+            <tr><th scope="row">Owner-run summary</th><td>Inspect the supervised 16202347 result and its recovery limits. Private identifiers and raw run captures stay local.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="@@REPOSITORY_URL@@/blob/main/docs/EXPERIMENTAL_UNLOCK.md">Full experimental procedure ↗</a> · <a href="@@REPOSITORY_URL@@/blob/main/docs/DSU_COMPATIBILITY.md">DSU compatibility findings ↗</a></p>
+    </section>
 
     <section class="section container results-section" id="results" aria-labelledby="results-title">
       <div class="section-heading">
@@ -125,16 +167,16 @@
           <div class="unsupported-note"><span aria-hidden="true">×</span><p><strong>Unsupported hardware</strong>2023 onn. 4K (non-Pro), new 2026 4K Pro, and all other models.</p></div>
         </div>
         <div class="spec-sheet">
-          <div class="spec-heading"><span class="status-dot" aria-hidden="true"></span> ORIGINAL UNLOCK / ROOT PROFILE</div>
+          <div class="spec-heading"><span class="status-dot" aria-hidden="true"></span> 16202347 WIRELESS PROFILE</div>
           <dl>
             <div><dt>Device</dt><dd>onn. 4K Pro <span class="spec-tag">2024</span></dd></div>
             <div><dt>Product identity</dt><dd><code>jarvis / SNA</code></dd></div>
             <div><dt>Android TV OS</dt><dd>14</dd></div>
-            <div><dt>Build ID</dt><dd><code>URO4.260304.011.B1</code></dd></div>
-            <div><dt>Incremental</dt><dd><code>15051976</code></dd></div>
-            <div><dt>Security patch</dt><dd>March 1, 2026</dd></div>
+            <div><dt>Build ID</dt><dd><code>URO4.260304.092</code></dd></div>
+            <div><dt>Incremental</dt><dd><code>16202347</code></dd></div>
+            <div><dt>Security patch</dt><dd>September 1, 2026</dd></div>
             <div><dt>Bootloader</dt><dd><code>01.01.260304.175641</code></dd></div>
-            <div><dt>Active slot</dt><dd><code>_b</code> <span class="spec-secondary">(slot B only)</span></dd></div>
+            <div><dt>Active slot</dt><dd><code>_a</code> <span class="spec-secondary">(supervised owner result)</span></dd></div>
           </dl>
           <p class="spec-footnote">URO4 uses the letter <strong>O</strong>, not the number zero.</p>
         </div>
@@ -160,48 +202,6 @@
       <div class="risk-notice">
         <p><strong>Experimental unlock and root on 16202347 can permanently brick your device.</strong> Recovery is not guaranteed. You are solely responsible for choosing to take the risk and for all resulting loss, damage, costs or loss of use. The project authors do not take responsibility for resulting damage or data loss. A successful upgrade of an already-unlocked box does not prove that a fresh unlock or first-time root works.</p>
       </div>
-    </section>
-
-    <section class="section container" id="wireless" aria-labelledby="wireless-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">16202347 MANUAL WORKFLOW</p><h2 id="wireless-title">Wireless debugging<br>with the USB drive mounted.</h2></div>
-        <p class="section-summary">For 2024 jarvis/SNA units whose USB storage disappears when USB debugging is enabled. Read the full experimental guide before running device commands.</p>
-      </div>
-      <div class="start-layout">
-        <ol class="steps">
-          <li><div><h3>Pair, then connect</h3><p>Turn USB debugging off if it blocks the FAT32 drive. Enable Wireless debugging. Pair using its pairing screen, then connect using the IP address and port on the main Wireless debugging screen.</p></div></li>
-          <li><div><h3>Bind the exact device</h3><p>Read the hardware serial with <code>adb -s CONNECTION_IP:PORT shell getprop ro.serialno</code>. Use the actual existing slot and mounted USB UUID in manual setup.</p></div></li>
-          <li><div><h3>Keep the same run after a reboot</h3><p>Ports can change. Connect to the new address and run <code>python3 onn.py set-target --target CONNECTION_IP:PORT</code>. The serial binding stays in place. A factory reset can require pairing again.</p></div></li>
-        </ol>
-        <div>
-          <div class="terminal">
-            <div class="terminal-heading">MANUAL SETUP TEMPLATE</div>
-            <pre tabindex="0"><code>python3 onn.py setup \
-  --target CONNECTION_IP:PORT \
-  --usb-uuid USB_UUID \
-  --experimental-16202347 \
-  --slot ACTUAL_SLOT \
-  --wireless-serial HARDWARE_SERIAL \
-  --accept-untested-brick-risk \
-  --accept-sole-responsibility</code></pre>
-          </div>
-          <p class="section-footnote">Replace every uppercase placeholder. Use <code>a</code> or <code>b</code> for the actual slot. Setup creates a local run. Later probes, unlock and flash steps require separate approval.</p>
-          <a class="button button-dark guide-button" href="@@REPOSITORY_URL@@/blob/main/docs/WIRELESS_DEBUGGING.md">Read wireless setup and recovery ↗</a>
-        </div>
-      </div>
-      <div class="workflow-table-wrap">
-        <table class="workflow-table">
-          <caption>Changes in this fork</caption>
-          <thead><tr><th scope="col">Change</th><th scope="col">How to use it</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Serial-bound wireless transport</th><td>Opt in through manual <code>setup --wireless-serial</code>. Device commands check the saved serial and refresh the connection endpoint.</td></tr>
-            <tr><th scope="row">Interrupted-session instructions</th><td>Preserve receipts and use the guarded startup restore for the affected kit. Collection and restoration are separate steps. Uncertain writer results require review.</td></tr>
-            <tr><th scope="row">Offline stock DSU analysis</th><td>Verify pinned stock images and inspect AVB and kernel prerequisites on the host. DSU boot remains untested.</td></tr>
-            <tr><th scope="row">Owner-run summary</th><td>Inspect the supervised 16202347 result and its recovery limits. Private identifiers and raw run captures stay local.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><a href="@@REPOSITORY_URL@@/blob/main/docs/EXPERIMENTAL_UNLOCK.md">Full experimental procedure ↗</a> · <a href="@@REPOSITORY_URL@@/blob/main/docs/DSU_COMPATIBILITY.md">DSU compatibility findings ↗</a></p>
     </section>
 
     <section class="section container start-section" id="get-started" aria-labelledby="start-title">
