@@ -2,6 +2,10 @@
 
 # Earlier onn. 4K Pro (jarvis / SNA) — unlock and permanent root
 
+Fork additions include [paired Wireless debugging instructions](docs/WIRELESS_DEBUGGING.md)
+and [a sanitized supervised 16202347 owner-run summary](evidence/16202347-owner-run-summary.json).
+The generalized transport has offline regression coverage.
+
 [**Project website — compatibility, measured results, and setup overview**](https://openensemble.github.io/onn-4k-pro-unlock-root/)
 
 <p align="center">

@@ -24,6 +24,11 @@ from onnlib import (ROOT, WORK, PROFILE, NEW_PROFILE, Device, configuration, dig
 def setup(args):
     target, usb = target_value(args.target), usb_value(args.usb_uuid)
     experimental = getattr(args, 'experimental_16202347', False)
+    wireless_serial = getattr(args, 'wireless_serial', None)
+    if wireless_serial is not None:
+        from wireless_transport import validate_serial
+        validate_serial(wireless_serial)
+        require(experimental, 'Wireless serial binding is available for the experimental 16202347 workflow')
     if experimental:
         require(getattr(args, 'accept_untested_brick_risk', False) and
                 getattr(args, 'accept_sole_responsibility', False),
@@ -56,6 +61,9 @@ def setup(args):
         require(text.count(needle) == 1, 'Unexpected template target')
         runner.write_text(text.replace(needle, 'TARGET = ' + repr(target)))
         plan = read(kit / 'experiment-plan.json')
+        if wireless_serial is not None:
+            plan['wireless_serial'] = wireless_serial
+            shutil.copy2(ROOT / 'wireless_transport.py', kit / 'wireless_transport.py')
         plan['usb_mount'] = plan['usb_mount'].replace('ABCD-1234', usb)
         if experimental:
             plan['active_slot'] = '_' + args.slot
@@ -68,6 +76,8 @@ def setup(args):
     if experimental:
         config.update(firmware_mode='experimental-unlock-16202347', active_slot='_' + args.slot,
                       experimental_risk_acknowledged=True, sole_responsibility_accepted=True)
+    if wireless_serial is not None:
+        config['wireless_serial'] = wireless_serial
     save(run / 'configuration.json', config)
     save(WORK / 'current.json', config)
     print('Prepared local run:', run)
@@ -268,6 +278,7 @@ def main():
     p.add_argument('--target', required=True)
     p.add_argument('--usb-uuid', required=True)
     p.add_argument('--adb')
+    p.add_argument('--wireless-serial', help='Bind experimental Wireless debugging to ro.serialno; stored only in work/')
     p.add_argument('--new-run', action='store_true')
     p.add_argument('--experimental-16202347', action='store_true')
     p.add_argument('--slot', choices=['a', 'b'])

@@ -65,3 +65,13 @@ experimental package artifacts; original tested APKs cannot be replaced with it.
 Inspect source/DEX changes and retain local signing keys privately. Without the
 option, rebuilt DEX must match the existing packaged artifact. Build output
 directories must be preserved and moved before rebuilding, not overwritten blindly.
+
+## Fork wireless and DSU checks
+
+`tests/test_wireless_transport.py` covers offline endpoints, changed connection
+ports, hardware serial mismatches, local binding integrity, configured helpers
+and the existing transport path. `tests/test_dsu_stock.py` covers stock image
+hash rejection, ramdisk inventories and embedded kernel configuration parsing.
+The [DSU compatibility report](DSU_COMPATIBILITY.md) records the offline image
+findings. The [owner-run summary](../evidence/16202347-owner-run-summary.json)
+describes a supervised hardware result with its recovery limitations.

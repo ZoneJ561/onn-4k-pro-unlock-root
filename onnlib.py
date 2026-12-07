@@ -179,6 +179,10 @@ class Device:
         self.adb = [str(run / 'root/tools/adb'), '-s', config['target']]
 
     def call(self, *args, timeout=30, check=True):
+        if self.config.get('wireless_serial'):
+            from wireless_transport import call
+            return call(self.adb[0], self.run / 'configuration.json',
+                        self.config['wireless_serial'], *args, timeout=timeout, check=check)
         result = subprocess.run(self.adb + list(args), capture_output=True, text=True,
                                 errors='replace', timeout=timeout)
         if check:

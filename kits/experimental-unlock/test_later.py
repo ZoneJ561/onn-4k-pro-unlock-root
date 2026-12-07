@@ -50,6 +50,10 @@ class Device:
         save(self.session / 'roundtrip.json', self.report)
 
     def adb(self, *args, check=True, timeout=25):
+        if self.plan.get('wireless_serial'):
+            from wireless_transport import call
+            return call(ADB, BASE.parent / 'configuration.json',
+                        self.plan['wireless_serial'], *args, check=check, timeout=timeout)
         return subprocess.run([ADB, '-s', TARGET, *args], capture_output=True,
                               text=True, check=check, timeout=timeout)
 
