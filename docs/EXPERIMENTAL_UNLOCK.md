@@ -28,6 +28,16 @@ IDs. Their embedded fingerprint guards accept only 16202347. The original
 unchanged; one-use gates, initial locked-state read, code-prefix checks, readback
 and no automatic writer retry remain required.
 
+## Fork wireless transport and owner-run evidence
+
+This fork includes [manual Wireless debugging instructions](WIRELESS_DEBUGGING.md)
+and a [sanitized supervised owner-run summary](../evidence/16202347-owner-run-summary.json).
+The historical upstream test-status statements above describe its original
+validation scope. One additional owner device completed unlock and root on
+16202347 with session-specific wireless changes and manual recovery. The
+new generalized transport has offline tests. Broader hardware validation and
+recovery remain limited.
+
 ## Exact target and prerequisites
 
 - **2024 onn. 4K Pro / jarvis / SNA only.** The 2026 hardware and all other models
