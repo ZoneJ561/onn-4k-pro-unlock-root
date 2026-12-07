@@ -11,7 +11,6 @@ boot_a write with verified readback, and permanent Magisk 30.7 root on one
 reconnection and guarded startup restoration. The generalized transport in
 this branch has offline regression coverage. Its complete packaged workflow
 has no separate hardware run. The original experimental risk notices apply.
-[Sanitized owner-run summary](../evidence/16202347-owner-run-summary.json)
 
 ## Prepare the connection
 
